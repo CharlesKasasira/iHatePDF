@@ -11,7 +11,10 @@ COPY packages/shared/package.json packages/shared/package.json
 
 RUN corepack enable && pnpm install --no-frozen-lockfile
 
-COPY . .
+COPY apps/worker/src apps/worker/src/
+COPY apps/worker/tsconfig.json apps/worker/tsconfig.json
+COPY apps/api/prisma apps/api/prisma/
+COPY packages/shared/src packages/shared/src/
 
 RUN pnpm --filter @ihatepdf/api prisma:generate && pnpm --filter @ihatepdf/worker build
 

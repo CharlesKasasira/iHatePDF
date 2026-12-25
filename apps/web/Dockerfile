@@ -12,7 +12,11 @@ COPY apps/web/package.json apps/web/package.json
 
 RUN corepack enable && pnpm install --no-frozen-lockfile
 
-COPY . .
+COPY apps/web/app apps/web/app/
+COPY apps/web/public apps/web/public/
+COPY apps/web/tsconfig.json apps/web/tsconfig.json
+COPY apps/web/next-env.d.ts apps/web/next-env.d.ts
+COPY apps/web/next.config.mjs apps/web/next.config.mjs
 
 RUN pnpm --filter @ihatepdf/web build
 
