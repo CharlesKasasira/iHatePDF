@@ -18,4 +18,6 @@ COPY packages/shared/src packages/shared/src/
 
 RUN pnpm --filter @ihatepdf/api prisma:generate && pnpm --filter @ihatepdf/worker build
 
-CMD ["pnpm", "--filter", "@ihatepdf/worker", "start"]
+USER node
+
+CMD ["node", "apps/worker/dist/index.js"]
