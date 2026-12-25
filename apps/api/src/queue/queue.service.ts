@@ -74,23 +74,22 @@ export class QueueService implements OnModuleDestroy {
     failed: number;
     paused: number;
   }> {
-    const counts = await this.getQueue().getJobCounts(
-      "waiting",
-      "active",
-      "delayed",
-      "completed",
-      "failed",
-      "paused"
-    );
+    const queue = this.getQueue();
+    // BullMQ 6 keeps waiting jobs in place when a queue is paused.
+    const [counts, paused] = await Promise.all([
+      queue.getJobCounts("waiting", "active", "delayed", "completed", "failed"),
+      queue.isPaused()
+    ]);
 
+    const waiting = counts.waiting ?? 0;
     return {
       name: PDF_TASK_QUEUE_NAME,
-      waiting: counts.waiting ?? 0,
+      waiting: paused ? 0 : waiting,
       active: counts.active ?? 0,
       delayed: counts.delayed ?? 0,
       completed: counts.completed ?? 0,
       failed: counts.failed ?? 0,
-      paused: counts.paused ?? 0
+      paused: paused ? waiting : 0
     };
   }
 

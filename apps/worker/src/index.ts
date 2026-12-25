@@ -363,7 +363,7 @@ const ImageToolPayloadSchema = z.object({
   fileKey: z.string(),
   operation: ImageToolOperationSchema,
   outputName: z.string().min(1),
-  options: z.record(z.unknown()).default({})
+  options: z.record(z.string(), z.unknown()).default({})
 });
 
 const EditTextSchema = z.object({
