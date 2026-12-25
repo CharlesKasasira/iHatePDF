@@ -271,7 +271,10 @@ export class SignatureRequestsController {
   }
 
   @Get("envelopes/:id")
-  async getEnvelope(@Param("id") id: string, @Req() request: FastifyRequest) {
+  async getEnvelope(
+    @Param("id") id: string,
+    @Req() request: FastifyRequest
+  ): ReturnType<SignatureRequestsService["getEnvelope"]> {
     return this.service.getEnvelope(id, await this.context(request));
   }
 
@@ -322,7 +325,10 @@ export class SignatureRequestsController {
   }
 
   @Get(":token")
-  getByToken(@Param("token") token: string, @Req() request: FastifyRequest) {
+  getByToken(
+    @Param("token") token: string,
+    @Req() request: FastifyRequest
+  ): ReturnType<SignatureRequestsService["getByToken"]> {
     return this.service.getByToken(token, this.evidence(request));
   }
 
