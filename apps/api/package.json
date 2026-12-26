@@ -39,9 +39,9 @@
     "@nestjs/schematics": "^11.1.0",
     "@nestjs/testing": "^11.2.7",
     "@types/nodemailer": "^8.0.2",
-    "@types/node": "^22.10.1",
+    "@types/node": "^24.10.0",
     "prisma": "^5.22.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.9.3"
   }
 }
